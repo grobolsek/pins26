@@ -1,5 +1,5 @@
 JAVA		= java --enable-preview
-
+PHASE 	= CodeGen 
 .PHONY  : %
 %       : %.pins26
-	$(JAVA) -classpath ../bin pins26.phase.Memory $<
+	$(JAVA) -classpath ../target/classes pins26.phase.$(PHASE) $<
