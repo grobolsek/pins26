@@ -232,7 +232,7 @@ public class Memory {
           totalSize = 4;
         }
         Mem.Access access;
-        if (arg instanceof MemInfo(int depth, ArrayList<Mem.RelAccess> memAccess)) {
+        if (arg instanceof MemInfo(int depth, ArrayList<Mem.RelAccess> memAccess) && !(varDef.name.startsWith("_"))) {
           access = new Mem.RelAccess((!memAccess.isEmpty() ? memAccess.getLast().offset : -8) - totalSize,
               depth, totalSize, numValues, varDef.name);
           memAccess.add((Mem.RelAccess) access);
