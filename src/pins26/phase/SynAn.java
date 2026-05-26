@@ -53,12 +53,7 @@ class SynAn implements AutoCloseable {
   private Report.Locatable lastLoc = new Report.Location(0, 0);
 
   public void parse() {
-    if (DEFINITION_START_SYMBOLS.contains(lexAn.peekToken().symbol())) {
-      parseProgram();
-    }
-    if (lexAn.peekToken().symbol() != Token.Symbol.EOF)
-      Report.warning(lexAn.peekToken(),
-          "Unexpected text '" + lexAn.peekToken().lexeme() + "...' at the end of the program.");
+    parse(new HashMap<>());
   }
 
   /**
