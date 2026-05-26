@@ -144,7 +144,7 @@ public class LexAn implements AutoCloseable {
 
     final Report.Location location = new Report.Location(buffCharLine, buffCharColumn);
     if (buffChar == -1) {
-			buffToken = new Token(new Report.Location(0,0), Token.Symbol.EOF, "");
+			buffToken = new Token(location, Token.Symbol.EOF, "");
 			return;
 		}
 
