@@ -1,1 +1,17 @@
-var a = 3.123.324
+fun function(a) = 
+  let
+    var r = 0
+  in
+    3 * a;
+    r = -3 * 2 * a +(-2) * 5 * 'a';
+    1+-1;
+    r;
+  end;
+
+fun main() =
+  let
+    var a = 2
+  in
+    function(a);
+
+  end;

@@ -32,6 +32,8 @@ public class SemAn {
     /** Atribut: ali je dani izraz levi izraz. */
     public final Map<AST.Expr, Boolean> attrLVal;
 
+    public final Map<AST.Expr, Integer> attrConstVal;
+
     /**
      * Ustvari novo abstraktno sintaksno drevo z dodanim atributi semanticne
      * analize.
@@ -42,10 +44,11 @@ public class SemAn {
      * @param attrLVal Atribut: ali je dani izraz levi izraz.
      */
     public AttrAST(final Abstr.AttrAST attrAST, final Map<AST.NameExpr, AST.Def> attrDef,
-        final Map<AST.Expr, Boolean> attrLVal) {
+        final Map<AST.Expr, Boolean> attrLVal, final Map<AST.Expr, Integer> attrConstVal) {
       super(attrAST);
       this.attrDef = attrDef;
       this.attrLVal = attrLVal;
+      this.attrConstVal = attrConstVal;
     }
 
     /**
@@ -59,6 +62,7 @@ public class SemAn {
       super(attrAST);
       this.attrDef = attrAST.attrDef;
       this.attrLVal = attrAST.attrLVal;
+      this.attrConstVal = attrAST.attrConstVal;
     }
 
     @Override
@@ -90,6 +94,7 @@ public class SemAn {
         default:
           break;
       }
+      head.append((" calculated val: ") + attrConstVal.get(node));
       return head.toString();
     }
 
@@ -104,10 +109,11 @@ public class SemAn {
    */
   public static AttrAST analyze(Abstr.AttrAST abstrAttrAST) {
     AttrAST attrAST = new AttrAST(abstrAttrAST, new HashMap<AST.NameExpr, AST.Def>(),
-        new HashMap<AST.Expr, Boolean>());
+        new HashMap<AST.Expr, Boolean>(), new HashMap<AST.Expr, Integer>());
     attrAST = new NameResolver(attrAST).resolve();
     attrAST = new TypeResolver(attrAST).resolve();
     attrAST = new LValResolver(attrAST).resolve();
+    attrAST = new ConstResolver(attrAST).resolve();
     return attrAST;
   }
 
@@ -137,7 +143,7 @@ public class SemAn {
      */
     public AttrAST resolve() {
       attrAST.ast.accept(new ResolverVisitor(), null);
-      return new AttrAST(attrAST, Collections.unmodifiableMap(attrAST.attrDef), attrAST.attrLVal);
+      return new AttrAST(attrAST, Collections.unmodifiableMap(attrAST.attrDef), attrAST.attrLVal, attrAST.attrConstVal);
     }
 
     /** Simbolna tabela, ki se uporablja med razresevanjem imen. */
@@ -395,7 +401,7 @@ public class SemAn {
      */
     public AttrAST resolve() {
       attrAST.ast.accept(new ResolverVisitor(), null);
-      return new AttrAST(attrAST, attrAST.attrDef, attrAST.attrLVal);
+      return new AttrAST(attrAST, attrAST.attrDef, attrAST.attrLVal, attrAST.attrConstVal);
     }
 
     /**
@@ -508,7 +514,7 @@ public class SemAn {
      */
     public AttrAST resolve() {
       attrAST.ast.accept(new ResolverVisitor(), null);
-      return new AttrAST(attrAST, attrAST.attrDef, Collections.unmodifiableMap(attrAST.attrLVal));
+      return new AttrAST(attrAST, attrAST.attrDef, Collections.unmodifiableMap(attrAST.attrLVal), attrAST.attrConstVal);
     }
 
     /**
@@ -576,6 +582,77 @@ public class SemAn {
       }
     }
   }
+
+  private static class ConstResolver {
+
+    private final AttrAST attrAST;
+
+    public ConstResolver(final AttrAST attrAST) {
+      this.attrAST = attrAST;
+    }
+
+    /**
+     * @return Abstraktno sintaksno drevo z dodanimi atributi semanticne analize
+     */
+    public AttrAST resolve() {
+      attrAST.ast.accept(new ResolverVisitor(), null);
+      return new AttrAST(attrAST, attrAST.attrDef, Collections.unmodifiableMap(attrAST.attrLVal), attrAST.attrConstVal);
+    }
+
+    private class ResolverVisitor implements AST.FullVisitor<Object, Object> {
+
+      @Override
+      public Object visit(AST.BinExpr binExpr, Object arg) {
+        binExpr.fstExpr.accept(this, arg);
+        binExpr.sndExpr.accept(this, arg);
+        if (attrAST.attrConstVal.get(binExpr.fstExpr) instanceof Integer &&
+            attrAST.attrConstVal.get(binExpr.sndExpr) instanceof Integer) {
+          Integer left = attrAST.attrConstVal.get(binExpr.fstExpr);
+          Integer right = attrAST.attrConstVal.get(binExpr.sndExpr);
+          Integer result = switch (binExpr.oper) {
+            case ADD -> left + right;
+            case SUB -> left - right;
+            case MUL -> left * right;
+            case DIV -> left / right;
+            case MOD -> left % right;
+            case OR -> left | right;
+            case AND -> left & right;
+            default -> null; 
+          };
+          attrAST.attrConstVal.put(binExpr, result);
+        }
+        return null;
+      }
+
+      @Override
+      public Object visit(AST.UnExpr unExpr, Object arg) {
+        unExpr.expr.accept(this, arg);
+
+        Integer inner = attrAST.attrConstVal.get(unExpr.expr);
+        if (inner == null)
+          return null;
+        Integer result = switch (unExpr.oper) {
+          case ADD -> inner;
+          case SUB -> -inner;
+          case NOT -> (inner == 0) ? 1 : 0;
+          case MEMADDR, VALUEAT -> null;
+        };
+        if (result != null)
+          attrAST.attrConstVal.put(unExpr, result);
+        return null;
+      }
+
+      @Override
+      public Object visit(AST.AtomExpr atomExpr, Object arg) {
+        if (atomExpr.type == AST.AtomExpr.Type.INTCONST) {
+          Integer v = Memory.decodeIntConst(atomExpr, attrAST.attrLoc.get(atomExpr));
+          attrAST.attrConstVal.put(atomExpr, v);
+        }
+        return null;
+      }
+    }
+  }
+
   // --- ZAGON ---
 
   /**

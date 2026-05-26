@@ -172,8 +172,11 @@ public class LexAn implements AutoCloseable {
         nextChar();
       }
       
+      Boolean dots = false;
       for (int i = 0; i < stringBuilder.length(); i++) {
-        if ((i + 1) % 4 != 0 && stringBuilder.charAt(stringBuilder.length() - i - 1) == '.')
+        Boolean dot = (stringBuilder.charAt(stringBuilder.length() - i - 1) == '.');
+        if (dot) dots = true;
+        if (((i + 1) % 4 != 0 && dot) || (i > 3 && !dots))
           throw new Report.Error(location, "Incorrect number, '.' is in incorrect possition");
       }
       
