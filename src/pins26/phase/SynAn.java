@@ -107,7 +107,7 @@ class SynAn implements AutoCloseable {
     }
     // → fun IDENTIFIER ( parameters ) = statements
     lexAn.takeToken();
-    List<AST.Stmt> statements = parseStatements();
+    List<AST.Stmt> statements = parseStatements(false);
     final AST.FunDef funDef = new AST.FunDef(nameToken.lexeme(), parameters, statements);
     attrLoc.put(funDef, new Report.Location(funToken, attrLoc.get(statements.getLast()).location().endLocation()));
     return funDef;
@@ -211,11 +211,14 @@ class SynAn implements AutoCloseable {
     };
   }
 
-  private List<AST.Stmt> parseStatements() {
+  private List<AST.Stmt> parseStatements(boolean until) {
+    if (until) System.out.println("Parsing do statments");
+
     ArrayList<AST.Stmt> statements = new ArrayList<>();
     statements.add(parseStatement());
     check(Token.Symbol.SEMIC);
-    while (isStatementStart(lexAn.peekToken().symbol())) {
+    while (isStatementStart(lexAn.peekToken().symbol())
+        || (until && lexAn.peekToken().symbol() == Token.Symbol.BREAK)) {
       statements.add(parseStatement());
       check(Token.Symbol.SEMIC);
     }
@@ -223,7 +226,7 @@ class SynAn implements AutoCloseable {
   }
 
   private boolean isStatementStart(Token.Symbol sym) {
-    return sym == Token.Symbol.IF || sym == Token.Symbol.WHILE
+    return sym == Token.Symbol.IF || sym == Token.Symbol.WHILE || sym == Token.Symbol.DO
         || sym == Token.Symbol.LET || isExpressionStart(sym);
   }
 
@@ -238,11 +241,11 @@ class SynAn implements AutoCloseable {
         Token ifToken = lexAn.takeToken(); // IF
         AST.Expr cond = parseExpression();
         check(Token.Symbol.THEN);
-        List<AST.Stmt> thenStmts = parseStatements();
+        List<AST.Stmt> thenStmts = parseStatements(false);
         List<AST.Stmt> elseStmts = List.of();
         if (lexAn.peekToken().symbol() == Token.Symbol.ELSE) {
           lexAn.takeToken();
-          elseStmts = parseStatements();
+          elseStmts = parseStatements(false);
         }
         Token endToken = check(Token.Symbol.END);
         AST.IfStmt ifStmt = new AST.IfStmt(cond, thenStmts, elseStmts);
@@ -253,7 +256,7 @@ class SynAn implements AutoCloseable {
         Token whileToken = lexAn.takeToken();
         AST.Expr cond = parseExpression();
         check(Token.Symbol.DO);
-        List<AST.Stmt> body = parseStatements();
+        List<AST.Stmt> body = parseStatements(false);
         Token endToken = check(Token.Symbol.END);
         AST.WhileStmt whileStmt = new AST.WhileStmt(cond, body);
         attrLoc.put(whileStmt, new Report.Location(whileToken, endToken));
@@ -266,11 +269,22 @@ class SynAn implements AutoCloseable {
               "Expected at least one definition after 'let', got '" + lexAn.peekToken().lexeme() + "'.");
         List<AST.MainDef> defs = parseDefinitions();
         check(Token.Symbol.IN);
-        List<AST.Stmt> body = parseStatements();
+        List<AST.Stmt> body = parseStatements(false);
         Token endToken = check(Token.Symbol.END);
         AST.LetStmt letStmt = new AST.LetStmt(defs, body);
         attrLoc.put(letStmt, new Report.Location(letToken, endToken));
         return letStmt;
+      }
+      case DO -> {
+        Token untilToken = lexAn.takeToken();
+        List<AST.Stmt> body = parseStatements(true);
+        check(Token.Symbol.UNTIL);
+        AST.Expr cond = parseExpression();
+        Token endToken = check(Token.Symbol.END);
+        AST.WhileStmt whileStmt = new AST.WhileStmt(cond, body);
+        attrLoc.put(whileStmt, new Report.Location(untilToken, endToken));
+        return whileStmt;
+
       }
       default -> {
         if (!isExpressionStart(lexAn.peekToken().symbol()))

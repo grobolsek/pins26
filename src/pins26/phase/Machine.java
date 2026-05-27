@@ -349,6 +349,7 @@ public class Machine {
 						push(result, i);
 						break;
 					}
+          case MOD: {throw new Report.InternalError();}
 					case OR:
 					case AND:
 					case EQU:
@@ -360,8 +361,7 @@ public class Machine {
 					case ADD:
 					case SUB:
 					case MUL:
-					case DIV:
-					case MOD: {
+					case DIV: {
 						final int snd = pop();
 						final int fst = pop();
 						int result = switch (i.oper) {

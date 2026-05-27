@@ -410,6 +410,10 @@ public class CodeGen {
         final String whileStatementLabel = ":while_cond:" + ++labelCounter;
         final String whileBodyLabel = ":while_body:" + labelCounter;
         final String endStatementLabel = ":end:" + labelCounter;
+        instructions.add(new PDM.LABEL(whileBodyLabel, loc));
+        instructions.addAll(whileStmt.stmts.accept(this, arg));
+        instructions.add(new PDM.NAME(whileStatementLabel, loc));
+
         // Condition
         instructions.add(new PDM.LABEL(whileStatementLabel, loc));
         instructions.addAll(whileStmt.cond.accept(this, arg));

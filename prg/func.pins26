@@ -1,13 +1,13 @@
 fun function(a) = 
   let
-    var r = 10
+    var r = 0
   in
-    -3 * 2 + r;
+    do a = a + 1; r = r + 1; while r < 10 end;
   end;
 
 fun main() =
   let
-    var a = 2
+    var a = 0
   in
     function(a);
 

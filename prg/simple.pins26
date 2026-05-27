@@ -3,5 +3,7 @@ fun test() =
     var a = 5
   in
     -3 * 2 + a;
-  end;
+    do a = a + 1; until a < 100 end;
+    a;
+end;
 
