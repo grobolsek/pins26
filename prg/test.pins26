@@ -4,6 +4,7 @@ fun main() =
     let 
         var z = 4
     in
+      z && 0;
       putstr("z: \00");putint(z);
       putstr("\n");
     end;
