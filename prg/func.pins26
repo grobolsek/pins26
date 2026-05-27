@@ -1,11 +1,8 @@
 fun function(a) = 
   let
-    var r = 0
+    var r = 10
   in
-    3 * a;
-    r = -3 * 2 * a +(-2) * 5 * 'a';
-    1+-1;
-    r;
+    -3 * 2 + r;
   end;
 
 fun main() =
