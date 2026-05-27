@@ -4,7 +4,7 @@ fun main() =
     let 
         var z = 4
     in
-      putstr("z: \00");putint(z)
+      putstr("z: \00");putint(z);
       putstr("\n");
     end;
     0;
