@@ -166,25 +166,44 @@ class SynAn implements AutoCloseable {
         attrLoc.put(init, new Report.Location(attrLoc.get(value), token));
         return init;
       }
-      case INTCONST -> {
-        final Token token = lexAn.takeToken();
-        final AST.AtomExpr firstNum = new AST.AtomExpr(AST.AtomExpr.Type.INTCONST, token.lexeme());
-        attrLoc.put(firstNum, token);
+      case INTCONST, SUB -> {
+        Token signToken = null;
+        String prefix = "";
+        if (lexAn.peekToken().symbol() == Token.Symbol.SUB) {
+          signToken = lexAn.takeToken();
+          prefix = "-";
+          if (lexAn.peekToken().symbol() != Token.Symbol.INTCONST)
+            throw new Report.Error(lexAn.peekToken(),
+                "Expected integer after '-' in initializer, got '"
+                    + lexAn.peekToken().lexeme() + "'.");
+        }
+        final Token token = lexAn.takeToken(); // INTCONST
+        final AST.AtomExpr firstNum = new AST.AtomExpr(AST.AtomExpr.Type.INTCONST, prefix + token.lexeme());
+        attrLoc.put(firstNum, signToken == null
+            ? token
+            : new Report.Location(signToken, token));
+
         if (lexAn.peekToken().symbol() == Token.Symbol.MUL) {
-          lexAn.takeToken();
+          lexAn.takeToken(); // consume *
           if (!CONST_SYMBOLS.contains(lexAn.peekToken().symbol())) {
             throw new Report.Error(lexAn.peekToken(),
-                "Syntax error while parsing initializer '" + lexAn.peekToken().lexeme() + "'. Not a const!");
+                "Syntax error while parsing initializer '"
+                    + lexAn.peekToken().lexeme() + "'. Not a const!");
           }
-          final AST.AtomExpr value = new AST.AtomExpr(getAtomExprType(lexAn.peekToken().symbol()),
-              lexAn.peekToken().lexeme());
-          attrLoc.put(value, lexAn.peekToken());
+          final Token valueToken = lexAn.peekToken();
+          final AST.AtomExpr value = new AST.AtomExpr(
+              getAtomExprType(valueToken.symbol()), valueToken.lexeme());
+          attrLoc.put(value, valueToken);
           final AST.Init init = new AST.Init(firstNum, value);
-          attrLoc.put(init, new Report.Location(attrLoc.get(firstNum), lexAn.takeToken().location().endLocation()));
+          attrLoc.put(init, new Report.Location(
+              attrLoc.get(firstNum),
+              lexAn.takeToken().location().endLocation()));
           return init;
         }
-        final AST.Init init = new AST.Init(new AST.AtomExpr(AST.AtomExpr.Type.INTCONST, "1"), firstNum);
-        attrLoc.put(init, token);
+
+        final AST.Init init = new AST.Init(
+            new AST.AtomExpr(AST.AtomExpr.Type.INTCONST, "1"), firstNum);
+        attrLoc.put(init, attrLoc.get(firstNum));
         return init;
       }
       default -> throw new Report.Error(lexAn.peekToken(),

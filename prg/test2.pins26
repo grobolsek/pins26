@@ -22,7 +22,7 @@ fun main()=
         i=1;while i<=n do
             putstr("FIBONACCI(\00");putint(i);putstr(")=\00");
             putint(fibrec(i));
-            putstr("\n\00");
+            putstr("\n\00")
             i=i+1;
         end;
         0;

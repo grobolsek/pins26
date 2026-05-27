@@ -190,7 +190,7 @@ public class CodeGen {
             "main".equals(funDef.name) || funDef.stmts.size() == 0 ? funDef.name : funDef.name + ":" + loc.toString(),
             loc));
         int varReserveSize = frame.varsSize - 8;
-        // Optimization - only do POPN if there are local variables
+        // Only do POPN if there are local variables
         if (varReserveSize > 0) {
           instructions.add(new PDM.PUSH(varReserveSize * (-1), loc));
           instructions.add(new PDM.POPN(loc));

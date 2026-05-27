@@ -1,0 +1,1366 @@
+java --enable-preview -classpath target/classes pins26.phase.CodeGen prg/test2.pins26
+This is PINS'26 compiler (code generation):
+[1mProgram:[0m
+[31m[30m  [1mFunDef fibrec[0m [1.1:17.50] depth=1 parsSize=8 varsSize=16
+[31m      --- Code: ---
+      LABEL fibrec:[1.1:17.50]
+        PUSH -8
+        POPN
+        REGN.FP
+        PUSH -12
+        OPER.ADD
+        NAME :0
+        INIT
+        REGN.FP
+        PUSH -16
+        OPER.ADD
+        NAME :1
+        INIT
+        REGN.FP
+        PUSH 4
+        OPER.ADD
+        LOAD
+        PUSH 1
+        OPER.ADD
+        PUSH 4
+        OPER.MUL
+        PUSH 0
+        NAME new
+        CALL
+        REGN.FP
+        PUSH -12
+        OPER.ADD
+        SAVE
+        REGN.FP
+        PUSH 4
+        OPER.ADD
+        LOAD
+        REGN.FP
+        NAME rec:[3.9:16.15]
+        CALL
+        REGN.FP
+        PUSH -16
+        OPER.ADD
+        SAVE
+        REGN.FP
+        PUSH -12
+        OPER.ADD
+        LOAD
+        PUSH 0
+        NAME del
+        CALL
+        PUSH 4
+        POPN
+        REGN.FP
+        PUSH -16
+        OPER.ADD
+        LOAD
+        PUSH 4
+        RETN
+[30m    [1mPars:[0m
+[31m[30m      [1mParDef n[0m [1.12:1.12] offset=4 size=4 depth=1
+[31m[30m    [1mStmts:[0m
+[31m[30m      [1mLetStmt[0m [2.5:17.50]
+[31m[30m        [1mLetDefs:[0m
+[31m[30m          [1mVarDef memo[0m [2.18:2.18] offset=-12 size=4 depth=1 inits=0
+[31m              --- Code: ---
+                REGN.FP
+                PUSH -12
+                OPER.ADD
+                NAME :0
+                INIT
+              --- Data: ---
+              LABEL :0
+                DATA 1
+                DATA 1
+                DATA 1
+                DATA 0
+[30m            [1mInits:[0m
+[31m[30m              [1mInit 1*[0m [2.18:2.18]
+[31m[30m                [1mAtomExpr INTCONST(0)[0m [2.18:2.18]
+[31m[30m          [1mVarDef f[0m [2.26:2.26] offset=-16 size=4 depth=1 inits=0
+[31m              --- Code: ---
+                REGN.FP
+                PUSH -16
+                OPER.ADD
+                NAME :1
+                INIT
+              --- Data: ---
+              LABEL :1
+                DATA 1
+                DATA 1
+                DATA 1
+                DATA 0
+[30m            [1mInits:[0m
+[31m[30m              [1mInit 1*[0m [2.26:2.26]
+[31m[30m                [1mAtomExpr INTCONST(0)[0m [2.26:2.26]
+[31m[30m          [1mFunDef rec[0m [3.9:16.15] depth=2 parsSize=8 varsSize=12
+[31m              --- Code: ---
+              LABEL rec:[3.9:16.15]
+                PUSH -4
+                POPN
+                REGN.FP
+                PUSH -12
+                OPER.ADD
+                NAME :2
+                INIT
+                REGN.FP
+                LOAD
+                PUSH -12
+                OPER.ADD
+                LOAD
+                REGN.FP
+                PUSH 4
+                OPER.ADD
+                LOAD
+                PUSH 4
+                OPER.MUL
+                OPER.ADD
+                LOAD
+                PUSH 0
+                OPER.NEQ
+                NAME :if:4
+                NAME :else:4
+                CJMP
+              LABEL :if:4
+                REGN.FP
+                LOAD
+                PUSH -12
+                OPER.ADD
+                LOAD
+                REGN.FP
+                PUSH 4
+                OPER.ADD
+                LOAD
+                PUSH 4
+                OPER.MUL
+                OPER.ADD
+                LOAD
+                REGN.FP
+                PUSH -12
+                OPER.ADD
+                SAVE
+                NAME :end:4
+                UJMP
+              LABEL :else:4
+                REGN.FP
+                PUSH 4
+                OPER.ADD
+                LOAD
+                PUSH 1
+                OPER.EQU
+                REGN.FP
+                PUSH 4
+                OPER.ADD
+                LOAD
+                PUSH 2
+                OPER.EQU
+                OPER.OR
+                NAME :if:5
+                NAME :else:5
+                CJMP
+              LABEL :if:5
+                PUSH 1
+                REGN.FP
+                PUSH -12
+                OPER.ADD
+                SAVE
+                NAME :end:5
+                UJMP
+              LABEL :else:5
+                REGN.FP
+                PUSH 4
+                OPER.ADD
+                LOAD
+                PUSH 1
+                OPER.SUB
+                REGN.FP
+                LOAD
+                NAME rec:[3.9:16.15]
+                CALL
+                REGN.FP
+                PUSH 4
+                OPER.ADD
+                LOAD
+                PUSH 2
+                OPER.SUB
+                REGN.FP
+                LOAD
+                NAME rec:[3.9:16.15]
+                CALL
+                OPER.ADD
+                REGN.FP
+                PUSH -12
+                OPER.ADD
+                SAVE
+              LABEL :end:5
+                REGN.FP
+                PUSH -12
+                OPER.ADD
+                LOAD
+                REGN.FP
+                LOAD
+                PUSH -12
+                OPER.ADD
+                LOAD
+                REGN.FP
+                PUSH 4
+                OPER.ADD
+                LOAD
+                PUSH 4
+                OPER.MUL
+                OPER.ADD
+                SAVE
+              LABEL :end:4
+                REGN.FP
+                PUSH -12
+                OPER.ADD
+                LOAD
+                PUSH 4
+                RETN
+[30m            [1mPars:[0m
+[31m[30m              [1mParDef n[0m [3.17:3.17] offset=4 size=4 depth=2
+[31m[30m            [1mStmts:[0m
+[31m[30m              [1mLetStmt[0m [4.13:16.15]
+[31m[30m                [1mLetDefs:[0m
+[31m[30m                  [1mVarDef f[0m [4.23:4.23] offset=-12 size=4 depth=2 inits=0
+[31m                      --- Code: ---
+                        REGN.FP
+                        PUSH -12
+                        OPER.ADD
+                        NAME :2
+                        INIT
+                      --- Data: ---
+                      LABEL :2
+                        DATA 1
+                        DATA 1
+                        DATA 1
+                        DATA 0
+[30m                    [1mInits:[0m
+[31m[30m                      [1mInit 1*[0m [4.23:4.23]
+[31m[30m                        [1mAtomExpr INTCONST(0)[0m [4.23:4.23]
+[31m[30m                [1mLetStmts:[0m
+[31m[30m                  [1mIfStmt[0m [5.20:14.19]
+[31m[30m                    [1mBinExpr NEQ[0m [5.24:5.36]
+[31m                        --- Code: ---
+                          REGN.FP
+                          LOAD
+                          PUSH -12
+                          OPER.ADD
+                          LOAD
+                          REGN.FP
+                          PUSH 4
+                          OPER.ADD
+                          LOAD
+                          PUSH 4
+                          OPER.MUL
+                          OPER.ADD
+                          LOAD
+                          PUSH 0
+                          OPER.NEQ
+[30m                      [1mUnExpr VALUEAT[0m [5.24:5.33] lval
+[31m[30m                        [1mBinExpr ADD[0m [5.24:5.31]
+[31m                            --- Code: ---
+                              REGN.FP
+                              LOAD
+                              PUSH -12
+                              OPER.ADD
+                              LOAD
+                              REGN.FP
+                              PUSH 4
+                              OPER.ADD
+                              LOAD
+                              PUSH 4
+                              OPER.MUL
+                              OPER.ADD
+[30m                          [1mNameExpr memo[0m [5.24:5.27] def@[2.18:2.18] lval
+[31m                              --- Code: ---
+                                REGN.FP
+                                LOAD
+                                PUSH -12
+                                OPER.ADD
+                                LOAD
+[30m                          [1mBinExpr MUL[0m [5.29:5.31]
+[31m                              --- Code: ---
+                                REGN.FP
+                                PUSH 4
+                                OPER.ADD
+                                LOAD
+                                PUSH 4
+                                OPER.MUL
+[30m                            [1mNameExpr n[0m [5.29:5.29] def@[3.17:3.17] lval
+[31m                                --- Code: ---
+                                  REGN.FP
+                                  PUSH 4
+                                  OPER.ADD
+                                  LOAD
+[30m                            [1mAtomExpr INTCONST(4)[0m [5.31:5.31]
+[31m                                --- Code: ---
+                                  PUSH 4
+[30m                      [1mAtomExpr INTCONST(0)[0m [5.36:5.36]
+[31m                          --- Code: ---
+                            PUSH 0
+[30m                    [1mIfThenStmts:[0m
+[31m[30m                      [1mAssignStmt[0m [6.21:6.33]
+[31m                          --- Code: ---
+                            REGN.FP
+                            LOAD
+                            PUSH -12
+                            OPER.ADD
+                            LOAD
+                            REGN.FP
+                            PUSH 4
+                            OPER.ADD
+                            LOAD
+                            PUSH 4
+                            OPER.MUL
+                            OPER.ADD
+                            LOAD
+                            REGN.FP
+                            PUSH -12
+                            OPER.ADD
+                            SAVE
+[30m                        [1mNameExpr f[0m [6.21:6.21] def@[4.23:4.23] lval
+[31m                            --- Code: ---
+                              REGN.FP
+                              PUSH -12
+                              OPER.ADD
+                              LOAD
+[30m                        [1mUnExpr VALUEAT[0m [6.24:6.33] lval
+[31m[30m                          [1mBinExpr ADD[0m [6.24:6.31]
+[31m                              --- Code: ---
+                                REGN.FP
+                                LOAD
+                                PUSH -12
+                                OPER.ADD
+                                LOAD
+                                REGN.FP
+                                PUSH 4
+                                OPER.ADD
+                                LOAD
+                                PUSH 4
+                                OPER.MUL
+                                OPER.ADD
+[30m                            [1mNameExpr memo[0m [6.24:6.27] def@[2.18:2.18] lval
+[31m                                --- Code: ---
+                                  REGN.FP
+                                  LOAD
+                                  PUSH -12
+                                  OPER.ADD
+                                  LOAD
+[30m                            [1mBinExpr MUL[0m [6.29:6.31]
+[31m                                --- Code: ---
+                                  REGN.FP
+                                  PUSH 4
+                                  OPER.ADD
+                                  LOAD
+                                  PUSH 4
+                                  OPER.MUL
+[30m                              [1mNameExpr n[0m [6.29:6.29] def@[3.17:3.17] lval
+[31m                                  --- Code: ---
+                                    REGN.FP
+                                    PUSH 4
+                                    OPER.ADD
+                                    LOAD
+[30m                              [1mAtomExpr INTCONST(4)[0m [6.31:6.31]
+[31m                                  --- Code: ---
+                                    PUSH 4
+[30m                    [1mIfElseStmts:[0m
+[31m[30m                      [1mIfStmt[0m [8.21:12.23]
+[31m[30m                        [1mBinExpr OR[0m [8.24:8.35]
+[31m                            --- Code: ---
+                              REGN.FP
+                              PUSH 4
+                              OPER.ADD
+                              LOAD
+                              PUSH 1
+                              OPER.EQU
+                              REGN.FP
+                              PUSH 4
+                              OPER.ADD
+                              LOAD
+                              PUSH 2
+                              OPER.EQU
+                              OPER.OR
+[30m                          [1mBinExpr EQU[0m [8.24:8.27]
+[31m                              --- Code: ---
+                                REGN.FP
+                                PUSH 4
+                                OPER.ADD
+                                LOAD
+                                PUSH 1
+                                OPER.EQU
+[30m                            [1mNameExpr n[0m [8.24:8.24] def@[3.17:3.17] lval
+[31m                                --- Code: ---
+                                  REGN.FP
+                                  PUSH 4
+                                  OPER.ADD
+                                  LOAD
+[30m                            [1mAtomExpr INTCONST(1)[0m [8.27:8.27]
+[31m                                --- Code: ---
+                                  PUSH 1
+[30m                          [1mBinExpr EQU[0m [8.32:8.35]
+[31m                              --- Code: ---
+                                REGN.FP
+                                PUSH 4
+                                OPER.ADD
+                                LOAD
+                                PUSH 2
+                                OPER.EQU
+[30m                            [1mNameExpr n[0m [8.32:8.32] def@[3.17:3.17] lval
+[31m                                --- Code: ---
+                                  REGN.FP
+                                  PUSH 4
+                                  OPER.ADD
+                                  LOAD
+[30m                            [1mAtomExpr INTCONST(2)[0m [8.35:8.35]
+[31m                                --- Code: ---
+                                  PUSH 2
+[30m                        [1mIfThenStmts:[0m
+[31m[30m                          [1mAssignStmt[0m [9.25:9.27]
+[31m                              --- Code: ---
+                                PUSH 1
+                                REGN.FP
+                                PUSH -12
+                                OPER.ADD
+                                SAVE
+[30m                            [1mNameExpr f[0m [9.25:9.25] def@[4.23:4.23] lval
+[31m                                --- Code: ---
+                                  REGN.FP
+                                  PUSH -12
+                                  OPER.ADD
+                                  LOAD
+[30m                            [1mAtomExpr INTCONST(1)[0m [9.27:9.27]
+[31m                                --- Code: ---
+                                  PUSH 1
+[30m                        [1mIfElseStmts:[0m
+[31m[30m                          [1mAssignStmt[0m [11.25:11.43]
+[31m                              --- Code: ---
+                                REGN.FP
+                                PUSH 4
+                                OPER.ADD
+                                LOAD
+                                PUSH 1
+                                OPER.SUB
+                                REGN.FP
+                                LOAD
+                                NAME rec:[3.9:16.15]
+                                CALL
+                                REGN.FP
+                                PUSH 4
+                                OPER.ADD
+                                LOAD
+                                PUSH 2
+                                OPER.SUB
+                                REGN.FP
+                                LOAD
+                                NAME rec:[3.9:16.15]
+                                CALL
+                                OPER.ADD
+                                REGN.FP
+                                PUSH -12
+                                OPER.ADD
+                                SAVE
+[30m                            [1mNameExpr f[0m [11.25:11.25] def@[4.23:4.23] lval
+[31m                                --- Code: ---
+                                  REGN.FP
+                                  PUSH -12
+                                  OPER.ADD
+                                  LOAD
+[30m                            [1mBinExpr ADD[0m [11.27:11.43]
+[31m                                --- Code: ---
+                                  REGN.FP
+                                  PUSH 4
+                                  OPER.ADD
+                                  LOAD
+                                  PUSH 1
+                                  OPER.SUB
+                                  REGN.FP
+                                  LOAD
+                                  NAME rec:[3.9:16.15]
+                                  CALL
+                                  REGN.FP
+                                  PUSH 4
+                                  OPER.ADD
+                                  LOAD
+                                  PUSH 2
+                                  OPER.SUB
+                                  REGN.FP
+                                  LOAD
+                                  NAME rec:[3.9:16.15]
+                                  CALL
+                                  OPER.ADD
+[30m                              [1mCallExpr rec[0m [11.27:11.34] def@[3.9:16.15]
+[31m[30m                                [1mArgs:[0m
+[31m[30m                                  [1mBinExpr SUB[0m [11.31:11.33]
+[31m                                      --- Code: ---
+                                        REGN.FP
+                                        PUSH 4
+                                        OPER.ADD
+                                        LOAD
+                                        PUSH 1
+                                        OPER.SUB
+[30m                                    [1mNameExpr n[0m [11.31:11.31] def@[3.17:3.17] lval
+[31m                                        --- Code: ---
+                                          REGN.FP
+                                          PUSH 4
+                                          OPER.ADD
+                                          LOAD
+[30m                                    [1mAtomExpr INTCONST(1)[0m [11.33:11.33]
+[31m                                        --- Code: ---
+                                          PUSH 1
+[30m                              [1mCallExpr rec[0m [11.36:11.43] def@[3.9:16.15]
+[31m[30m                                [1mArgs:[0m
+[31m[30m                                  [1mBinExpr SUB[0m [11.40:11.42]
+[31m                                      --- Code: ---
+                                        REGN.FP
+                                        PUSH 4
+                                        OPER.ADD
+                                        LOAD
+                                        PUSH 2
+                                        OPER.SUB
+[30m                                    [1mNameExpr n[0m [11.40:11.40] def@[3.17:3.17] lval
+[31m                                        --- Code: ---
+                                          REGN.FP
+                                          PUSH 4
+                                          OPER.ADD
+                                          LOAD
+[30m                                    [1mAtomExpr INTCONST(2)[0m [11.42:11.42]
+[31m                                        --- Code: ---
+                                          PUSH 2
+[30m                      [1mAssignStmt[0m [13.22:13.33]
+[31m                          --- Code: ---
+                            REGN.FP
+                            PUSH -12
+                            OPER.ADD
+                            LOAD
+                            REGN.FP
+                            LOAD
+                            PUSH -12
+                            OPER.ADD
+                            LOAD
+                            REGN.FP
+                            PUSH 4
+                            OPER.ADD
+                            LOAD
+                            PUSH 4
+                            OPER.MUL
+                            OPER.ADD
+                            SAVE
+[30m                        [1mUnExpr VALUEAT[0m [13.22:13.31] lval
+[31m[30m                          [1mBinExpr ADD[0m [13.22:13.29]
+[31m                              --- Code: ---
+                                REGN.FP
+                                LOAD
+                                PUSH -12
+                                OPER.ADD
+                                LOAD
+                                REGN.FP
+                                PUSH 4
+                                OPER.ADD
+                                LOAD
+                                PUSH 4
+                                OPER.MUL
+                                OPER.ADD
+[30m                            [1mNameExpr memo[0m [13.22:13.25] def@[2.18:2.18] lval
+[31m                                --- Code: ---
+                                  REGN.FP
+                                  LOAD
+                                  PUSH -12
+                                  OPER.ADD
+                                  LOAD
+[30m                            [1mBinExpr MUL[0m [13.27:13.29]
+[31m                                --- Code: ---
+                                  REGN.FP
+                                  PUSH 4
+                                  OPER.ADD
+                                  LOAD
+                                  PUSH 4
+                                  OPER.MUL
+[30m                              [1mNameExpr n[0m [13.27:13.27] def@[3.17:3.17] lval
+[31m                                  --- Code: ---
+                                    REGN.FP
+                                    PUSH 4
+                                    OPER.ADD
+                                    LOAD
+[30m                              [1mAtomExpr INTCONST(4)[0m [13.29:13.29]
+[31m                                  --- Code: ---
+                                    PUSH 4
+[30m                        [1mNameExpr f[0m [13.33:13.33] def@[4.23:4.23] lval
+[31m                            --- Code: ---
+                              REGN.FP
+                              PUSH -12
+                              OPER.ADD
+                              LOAD
+[30m                  [1mExprStmt[0m [15.17:15.17]
+[31m[30m                    [1mNameExpr f[0m [15.17:15.17] def@[4.23:4.23] lval
+[31m                        --- Code: ---
+                          REGN.FP
+                          PUSH -12
+                          OPER.ADD
+                          LOAD
+[30m        [1mLetStmts:[0m
+[31m[30m          [1mAssignStmt[0m [17.8:17.24]
+[31m              --- Code: ---
+                REGN.FP
+                PUSH 4
+                OPER.ADD
+                LOAD
+                PUSH 1
+                OPER.ADD
+                PUSH 4
+                OPER.MUL
+                PUSH 0
+                NAME new
+                CALL
+                REGN.FP
+                PUSH -12
+                OPER.ADD
+                SAVE
+[30m            [1mNameExpr memo[0m [17.8:17.11] def@[2.18:2.18] lval
+[31m                --- Code: ---
+                  REGN.FP
+                  PUSH -12
+                  OPER.ADD
+                  LOAD
+[30m            [1mCallExpr new[0m [17.13:17.24] def@[36.13:36.13]
+[31m[30m              [1mArgs:[0m
+[31m[30m                [1mBinExpr MUL[0m [17.18:17.23]
+[31m                    --- Code: ---
+                      REGN.FP
+                      PUSH 4
+                      OPER.ADD
+                      LOAD
+                      PUSH 1
+                      OPER.ADD
+                      PUSH 4
+                      OPER.MUL
+[30m                  [1mBinExpr ADD[0m [17.18:17.20]
+[31m                      --- Code: ---
+                        REGN.FP
+                        PUSH 4
+                        OPER.ADD
+                        LOAD
+                        PUSH 1
+                        OPER.ADD
+[30m                    [1mNameExpr n[0m [17.18:17.18] def@[1.12:1.12] lval
+[31m                        --- Code: ---
+                          REGN.FP
+                          PUSH 4
+                          OPER.ADD
+                          LOAD
+[30m                    [1mAtomExpr INTCONST(1)[0m [17.20:17.20]
+[31m                        --- Code: ---
+                          PUSH 1
+[30m                  [1mAtomExpr INTCONST(4)[0m [17.23:17.23]
+[31m                      --- Code: ---
+                        PUSH 4
+[30m          [1mAssignStmt[0m [17.26:17.33]
+[31m              --- Code: ---
+                REGN.FP
+                PUSH 4
+                OPER.ADD
+                LOAD
+                REGN.FP
+                NAME rec:[3.9:16.15]
+                CALL
+                REGN.FP
+                PUSH -16
+                OPER.ADD
+                SAVE
+[30m            [1mNameExpr f[0m [17.26:17.26] def@[2.26:2.26] lval
+[31m                --- Code: ---
+                  REGN.FP
+                  PUSH -16
+                  OPER.ADD
+                  LOAD
+[30m            [1mCallExpr rec[0m [17.28:17.33] def@[3.9:16.15]
+[31m[30m              [1mArgs:[0m
+[31m[30m                [1mNameExpr n[0m [17.32:17.32] def@[1.12:1.12] lval
+[31m                    --- Code: ---
+                      REGN.FP
+                      PUSH 4
+                      OPER.ADD
+                      LOAD
+[30m          [1mExprStmt[0m [17.35:17.43]
+[31m[30m            [1mCallExpr del[0m [17.35:17.43] def@[37.13:37.13]
+[31m[30m              [1mArgs:[0m
+[31m[30m                [1mNameExpr memo[0m [17.39:17.42] def@[2.18:2.18] lval
+[31m                    --- Code: ---
+                      REGN.FP
+                      PUSH -12
+                      OPER.ADD
+                      LOAD
+[30m          [1mExprStmt[0m [17.45:17.45]
+[31m[30m            [1mNameExpr f[0m [17.45:17.45] def@[2.26:2.26] lval
+[31m                --- Code: ---
+                  REGN.FP
+                  PUSH -16
+                  OPER.ADD
+                  LOAD
+[30m  [1mFunDef main[0m [19.1:29.7] depth=1 parsSize=4 varsSize=16
+[31m      --- Code: ---
+      LABEL main
+        PUSH -8
+        POPN
+        REGN.FP
+        PUSH -12
+        OPER.ADD
+        NAME :5
+        INIT
+        REGN.FP
+        PUSH -16
+        OPER.ADD
+        NAME :6
+        INIT
+        PUSH 20
+        REGN.FP
+        PUSH -16
+        OPER.ADD
+        SAVE
+        PUSH 1
+        REGN.FP
+        PUSH -12
+        OPER.ADD
+        SAVE
+      LABEL :while_cond:8
+        REGN.FP
+        PUSH -12
+        OPER.ADD
+        LOAD
+        REGN.FP
+        PUSH -16
+        OPER.ADD
+        LOAD
+        OPER.LEQ
+        NAME :while_body:8
+        NAME :end:8
+        CJMP
+      LABEL :while_body:8
+        NAME :8
+        PUSH 0
+        NAME putstr
+        CALL
+        PUSH 4
+        POPN
+        REGN.FP
+        PUSH -12
+        OPER.ADD
+        LOAD
+        PUSH 0
+        NAME putint
+        CALL
+        PUSH 4
+        POPN
+        NAME :9
+        PUSH 0
+        NAME putstr
+        CALL
+        PUSH 4
+        POPN
+        REGN.FP
+        PUSH -12
+        OPER.ADD
+        LOAD
+        PUSH 0
+        NAME fibrec:[1.1:17.50]
+        CALL
+        PUSH 0
+        NAME putint
+        CALL
+        PUSH 4
+        POPN
+        NAME :10
+        PUSH 0
+        NAME putstr
+        CALL
+        PUSH 4
+        POPN
+        REGN.FP
+        PUSH -12
+        OPER.ADD
+        LOAD
+        PUSH 1
+        OPER.ADD
+        REGN.FP
+        PUSH -12
+        OPER.ADD
+        SAVE
+        NAME :while_cond:8
+        UJMP
+      LABEL :end:8
+        PUSH 0
+        PUSH 0
+        RETN
+[30m    [1mPars:[0m
+[31m[30m    [1mStmts:[0m
+[31m[30m      [1mLetStmt[0m [20.5:29.7]
+[31m[30m        [1mLetDefs:[0m
+[31m[30m          [1mVarDef i[0m [20.15:20.15] offset=-12 size=4 depth=1 inits=0
+[31m              --- Code: ---
+                REGN.FP
+                PUSH -12
+                OPER.ADD
+                NAME :5
+                INIT
+              --- Data: ---
+              LABEL :5
+                DATA 1
+                DATA 1
+                DATA 1
+                DATA 0
+[30m            [1mInits:[0m
+[31m[30m              [1mInit 1*[0m [20.15:20.15]
+[31m[30m                [1mAtomExpr INTCONST(0)[0m [20.15:20.15]
+[31m[30m          [1mVarDef n[0m [20.23:20.23] offset=-16 size=4 depth=1 inits=0
+[31m              --- Code: ---
+                REGN.FP
+                PUSH -16
+                OPER.ADD
+                NAME :6
+                INIT
+              --- Data: ---
+              LABEL :6
+                DATA 1
+                DATA 1
+                DATA 1
+                DATA 0
+[30m            [1mInits:[0m
+[31m[30m              [1mInit 1*[0m [20.23:20.23]
+[31m[30m                [1mAtomExpr INTCONST(0)[0m [20.23:20.23]
+[31m[30m        [1mLetStmts:[0m
+[31m[30m          [1mAssignStmt[0m [21.11:21.13]
+[31m              --- Code: ---
+                PUSH 20
+                REGN.FP
+                PUSH -16
+                OPER.ADD
+                SAVE
+[30m            [1mNameExpr n[0m [21.11:21.11] def@[20.23:20.23] lval
+[31m                --- Code: ---
+                  REGN.FP
+                  PUSH -16
+                  OPER.ADD
+                  LOAD
+[30m            [1mAtomExpr INTCONST(20)[0m [21.13:21.13]
+[31m                --- Code: ---
+                  PUSH 20
+[30m          [1mAssignStmt[0m [22.9:22.11]
+[31m              --- Code: ---
+                PUSH 1
+                REGN.FP
+                PUSH -12
+                OPER.ADD
+                SAVE
+[30m            [1mNameExpr i[0m [22.9:22.9] def@[20.15:20.15] lval
+[31m                --- Code: ---
+                  REGN.FP
+                  PUSH -12
+                  OPER.ADD
+                  LOAD
+[30m            [1mAtomExpr INTCONST(1)[0m [22.11:22.11]
+[31m                --- Code: ---
+                  PUSH 1
+[30m          [1mWhileStmt[0m [22.13:27.11]
+[31m[30m            [1mBinExpr LEQ[0m [22.19:22.22]
+[31m                --- Code: ---
+                  REGN.FP
+                  PUSH -12
+                  OPER.ADD
+                  LOAD
+                  REGN.FP
+                  PUSH -16
+                  OPER.ADD
+                  LOAD
+                  OPER.LEQ
+[30m              [1mNameExpr i[0m [22.19:22.19] def@[20.15:20.15] lval
+[31m                  --- Code: ---
+                    REGN.FP
+                    PUSH -12
+                    OPER.ADD
+                    LOAD
+[30m              [1mNameExpr n[0m [22.22:22.22] def@[20.23:20.23] lval
+[31m                  --- Code: ---
+                    REGN.FP
+                    PUSH -16
+                    OPER.ADD
+                    LOAD
+[30m            [1mWhileStmts:[0m
+[31m[30m              [1mExprStmt[0m [23.13:23.35]
+[31m[30m                [1mCallExpr putstr[0m [23.13:23.35] def@[35.19:35.19]
+[31m[30m                  [1mArgs:[0m
+[31m[30m                    [1mAtomExpr STRCONST("FIBONACCI(\00")[0m [23.20:23.34]
+[31m                        --- Code: ---
+                          NAME :8
+                        --- Data: ---
+                        LABEL :8
+                          DATA 70
+                          DATA 73
+                          DATA 66
+                          DATA 79
+                          DATA 78
+                          DATA 65
+                          DATA 67
+                          DATA 67
+                          DATA 73
+                          DATA 40
+                          DATA 0
+[30m              [1mExprStmt[0m [23.37:23.45]
+[31m[30m                [1mCallExpr putint[0m [23.37:23.45] def@[33.20:33.20]
+[31m[30m                  [1mArgs:[0m
+[31m[30m                    [1mNameExpr i[0m [23.44:23.44] def@[20.15:20.15] lval
+[31m                        --- Code: ---
+                          REGN.FP
+                          PUSH -12
+                          OPER.ADD
+                          LOAD
+[30m              [1mExprStmt[0m [23.47:23.61]
+[31m[30m                [1mCallExpr putstr[0m [23.47:23.61] def@[35.19:35.19]
+[31m[30m                  [1mArgs:[0m
+[31m[30m                    [1mAtomExpr STRCONST(")=\00")[0m [23.54:23.60]
+[31m                        --- Code: ---
+                          NAME :9
+                        --- Data: ---
+                        LABEL :9
+                          DATA 41
+                          DATA 61
+                          DATA 0
+[30m              [1mExprStmt[0m [24.13:24.29]
+[31m[30m                [1mCallExpr putint[0m [24.13:24.29] def@[33.20:33.20]
+[31m[30m                  [1mArgs:[0m
+[31m[30m                    [1mCallExpr fibrec[0m [24.20:24.28] def@[1.1:17.50]
+[31m[30m                      [1mArgs:[0m
+[31m[30m                        [1mNameExpr i[0m [24.27:24.27] def@[20.15:20.15] lval
+[31m                            --- Code: ---
+                              REGN.FP
+                              PUSH -12
+                              OPER.ADD
+                              LOAD
+[30m              [1mExprStmt[0m [25.13:25.27]
+[31m[30m                [1mCallExpr putstr[0m [25.13:25.27] def@[35.19:35.19]
+[31m[30m                  [1mArgs:[0m
+[31m[30m                    [1mAtomExpr STRCONST("\n\00")[0m [25.20:25.26]
+[31m                        --- Code: ---
+                          NAME :10
+                        --- Data: ---
+                        LABEL :10
+                          DATA 10
+                          DATA 0
+[30m              [1mAssignStmt[0m [26.13:26.17]
+[31m                  --- Code: ---
+                    REGN.FP
+                    PUSH -12
+                    OPER.ADD
+                    LOAD
+                    PUSH 1
+                    OPER.ADD
+                    REGN.FP
+                    PUSH -12
+                    OPER.ADD
+                    SAVE
+[30m                [1mNameExpr i[0m [26.13:26.13] def@[20.15:20.15] lval
+[31m                    --- Code: ---
+                      REGN.FP
+                      PUSH -12
+                      OPER.ADD
+                      LOAD
+[30m                [1mBinExpr ADD[0m [26.15:26.17]
+[31m                    --- Code: ---
+                      REGN.FP
+                      PUSH -12
+                      OPER.ADD
+                      LOAD
+                      PUSH 1
+                      OPER.ADD
+[30m                  [1mNameExpr i[0m [26.15:26.15] def@[20.15:20.15] lval
+[31m                      --- Code: ---
+                        REGN.FP
+                        PUSH -12
+                        OPER.ADD
+                        LOAD
+[30m                  [1mAtomExpr INTCONST(1)[0m [26.17:26.17]
+[31m                      --- Code: ---
+                        PUSH 1
+[30m          [1mExprStmt[0m [28.9:28.9]
+[31m[30m            [1mAtomExpr INTCONST(0)[0m [28.9:28.9]
+[31m                --- Code: ---
+                  PUSH 0
+[30m  [1mFunDef exit[0m [31.18:31.18] depth=1 parsSize=8 varsSize=8
+[31m      --- Code: ---
+      LABEL exit
+        PUSH 4
+        RETN
+[30m    [1mPars:[0m
+[31m[30m      [1mParDef exitcode[0m [31.10:31.17] offset=4 size=4 depth=1
+[31m[30m    [1mStmts:[0m
+[31m[30m  [1mFunDef getint[0m [32.12:32.12] depth=1 parsSize=4 varsSize=8
+[31m      --- Code: ---
+      LABEL getint
+        PUSH 0
+        RETN
+[30m    [1mPars:[0m
+[31m[30m    [1mStmts:[0m
+[31m[30m  [1mFunDef putint[0m [33.20:33.20] depth=1 parsSize=8 varsSize=8
+[31m      --- Code: ---
+      LABEL putint
+        PUSH 4
+        RETN
+[30m    [1mPars:[0m
+[31m[30m      [1mParDef intvalue[0m [33.12:33.19] offset=4 size=4 depth=1
+[31m[30m    [1mStmts:[0m
+[31m[30m  [1mFunDef getstr[0m [34.19:34.19] depth=1 parsSize=8 varsSize=8
+[31m      --- Code: ---
+      LABEL getstr
+        PUSH 4
+        RETN
+[30m    [1mPars:[0m
+[31m[30m      [1mParDef straddr[0m [34.12:34.18] offset=4 size=4 depth=1
+[31m[30m    [1mStmts:[0m
+[31m[30m  [1mFunDef putstr[0m [35.19:35.19] depth=1 parsSize=8 varsSize=8
+[31m      --- Code: ---
+      LABEL putstr
+        PUSH 4
+        RETN
+[30m    [1mPars:[0m
+[31m[30m      [1mParDef straddr[0m [35.12:35.18] offset=4 size=4 depth=1
+[31m[30m    [1mStmts:[0m
+[31m[30m  [1mFunDef new[0m [36.13:36.13] depth=1 parsSize=8 varsSize=8
+[31m      --- Code: ---
+      LABEL new
+        PUSH 4
+        RETN
+[30m    [1mPars:[0m
+[31m[30m      [1mParDef size[0m [36.9:36.12] offset=4 size=4 depth=1
+[31m[30m    [1mStmts:[0m
+[31m[30m  [1mFunDef del[0m [37.13:37.13] depth=1 parsSize=8 varsSize=8
+[31m      --- Code: ---
+      LABEL del
+        PUSH 4
+        RETN
+[30m    [1mPars:[0m
+[31m[30m      [1mParDef addr[0m [37.9:37.12] offset=4 size=4 depth=1
+[31m[30m    [1mStmts:[0m
+[31m[30m
+[1mCODE SEGMENT:[0m
+       0 [5]   PUSH 0
+       5 [5]   NAME main
+      10 [1]   CALL
+      11 [5]   PUSH 0
+      16 [5]   NAME exit
+      21 [1]   CALL
+      22 [0] LABEL fibrec:[1.1:17.50]
+      22 [5]   PUSH -8
+      27 [1]   POPN
+      28 [1]   REGN.FP
+      29 [5]   PUSH -12
+      34 [1]   OPER.ADD
+      35 [5]   NAME :0
+      40 [1]   INIT
+      41 [1]   REGN.FP
+      42 [5]   PUSH -16
+      47 [1]   OPER.ADD
+      48 [5]   NAME :1
+      53 [1]   INIT
+      54 [1]   REGN.FP
+      55 [5]   PUSH 4
+      60 [1]   OPER.ADD
+      61 [1]   LOAD
+      62 [5]   PUSH 1
+      67 [1]   OPER.ADD
+      68 [5]   PUSH 4
+      73 [1]   OPER.MUL
+      74 [5]   PUSH 0
+      79 [5]   NAME new
+      84 [1]   CALL
+      85 [1]   REGN.FP
+      86 [5]   PUSH -12
+      91 [1]   OPER.ADD
+      92 [1]   SAVE
+      93 [1]   REGN.FP
+      94 [5]   PUSH 4
+      99 [1]   OPER.ADD
+     100 [1]   LOAD
+     101 [1]   REGN.FP
+     102 [5]   NAME rec:[3.9:16.15]
+     107 [1]   CALL
+     108 [1]   REGN.FP
+     109 [5]   PUSH -16
+     114 [1]   OPER.ADD
+     115 [1]   SAVE
+     116 [1]   REGN.FP
+     117 [5]   PUSH -12
+     122 [1]   OPER.ADD
+     123 [1]   LOAD
+     124 [5]   PUSH 0
+     129 [5]   NAME del
+     134 [1]   CALL
+     135 [5]   PUSH 4
+     140 [1]   POPN
+     141 [1]   REGN.FP
+     142 [5]   PUSH -16
+     147 [1]   OPER.ADD
+     148 [1]   LOAD
+     149 [5]   PUSH 4
+     154 [1]   RETN
+     155 [0] LABEL rec:[3.9:16.15]
+     155 [5]   PUSH -4
+     160 [1]   POPN
+     161 [1]   REGN.FP
+     162 [5]   PUSH -12
+     167 [1]   OPER.ADD
+     168 [5]   NAME :2
+     173 [1]   INIT
+     174 [1]   REGN.FP
+     175 [1]   LOAD
+     176 [5]   PUSH -12
+     181 [1]   OPER.ADD
+     182 [1]   LOAD
+     183 [1]   REGN.FP
+     184 [5]   PUSH 4
+     189 [1]   OPER.ADD
+     190 [1]   LOAD
+     191 [5]   PUSH 4
+     196 [1]   OPER.MUL
+     197 [1]   OPER.ADD
+     198 [1]   LOAD
+     199 [5]   PUSH 0
+     204 [1]   OPER.NEQ
+     205 [5]   NAME :if:4
+     210 [5]   NAME :else:4
+     215 [1]   CJMP
+     216 [0] LABEL :if:4
+     216 [1]   REGN.FP
+     217 [1]   LOAD
+     218 [5]   PUSH -12
+     223 [1]   OPER.ADD
+     224 [1]   LOAD
+     225 [1]   REGN.FP
+     226 [5]   PUSH 4
+     231 [1]   OPER.ADD
+     232 [1]   LOAD
+     233 [5]   PUSH 4
+     238 [1]   OPER.MUL
+     239 [1]   OPER.ADD
+     240 [1]   LOAD
+     241 [1]   REGN.FP
+     242 [5]   PUSH -12
+     247 [1]   OPER.ADD
+     248 [1]   SAVE
+     249 [5]   NAME :end:4
+     254 [1]   UJMP
+     255 [0] LABEL :else:4
+     255 [1]   REGN.FP
+     256 [5]   PUSH 4
+     261 [1]   OPER.ADD
+     262 [1]   LOAD
+     263 [5]   PUSH 1
+     268 [1]   OPER.EQU
+     269 [1]   REGN.FP
+     270 [5]   PUSH 4
+     275 [1]   OPER.ADD
+     276 [1]   LOAD
+     277 [5]   PUSH 2
+     282 [1]   OPER.EQU
+     283 [1]   OPER.OR
+     284 [5]   NAME :if:5
+     289 [5]   NAME :else:5
+     294 [1]   CJMP
+     295 [0] LABEL :if:5
+     295 [5]   PUSH 1
+     300 [1]   REGN.FP
+     301 [5]   PUSH -12
+     306 [1]   OPER.ADD
+     307 [1]   SAVE
+     308 [5]   NAME :end:5
+     313 [1]   UJMP
+     314 [0] LABEL :else:5
+     314 [1]   REGN.FP
+     315 [5]   PUSH 4
+     320 [1]   OPER.ADD
+     321 [1]   LOAD
+     322 [5]   PUSH 1
+     327 [1]   OPER.SUB
+     328 [1]   REGN.FP
+     329 [1]   LOAD
+     330 [5]   NAME rec:[3.9:16.15]
+     335 [1]   CALL
+     336 [1]   REGN.FP
+     337 [5]   PUSH 4
+     342 [1]   OPER.ADD
+     343 [1]   LOAD
+     344 [5]   PUSH 2
+     349 [1]   OPER.SUB
+     350 [1]   REGN.FP
+     351 [1]   LOAD
+     352 [5]   NAME rec:[3.9:16.15]
+     357 [1]   CALL
+     358 [1]   OPER.ADD
+     359 [1]   REGN.FP
+     360 [5]   PUSH -12
+     365 [1]   OPER.ADD
+     366 [1]   SAVE
+     367 [0] LABEL :end:5
+     367 [1]   REGN.FP
+     368 [5]   PUSH -12
+     373 [1]   OPER.ADD
+     374 [1]   LOAD
+     375 [1]   REGN.FP
+     376 [1]   LOAD
+     377 [5]   PUSH -12
+     382 [1]   OPER.ADD
+     383 [1]   LOAD
+     384 [1]   REGN.FP
+     385 [5]   PUSH 4
+     390 [1]   OPER.ADD
+     391 [1]   LOAD
+     392 [5]   PUSH 4
+     397 [1]   OPER.MUL
+     398 [1]   OPER.ADD
+     399 [1]   SAVE
+     400 [0] LABEL :end:4
+     400 [1]   REGN.FP
+     401 [5]   PUSH -12
+     406 [1]   OPER.ADD
+     407 [1]   LOAD
+     408 [5]   PUSH 4
+     413 [1]   RETN
+     414 [0] LABEL main
+     414 [5]   PUSH -8
+     419 [1]   POPN
+     420 [1]   REGN.FP
+     421 [5]   PUSH -12
+     426 [1]   OPER.ADD
+     427 [5]   NAME :5
+     432 [1]   INIT
+     433 [1]   REGN.FP
+     434 [5]   PUSH -16
+     439 [1]   OPER.ADD
+     440 [5]   NAME :6
+     445 [1]   INIT
+     446 [5]   PUSH 20
+     451 [1]   REGN.FP
+     452 [5]   PUSH -16
+     457 [1]   OPER.ADD
+     458 [1]   SAVE
+     459 [5]   PUSH 1
+     464 [1]   REGN.FP
+     465 [5]   PUSH -12
+     470 [1]   OPER.ADD
+     471 [1]   SAVE
+     472 [0] LABEL :while_cond:8
+     472 [1]   REGN.FP
+     473 [5]   PUSH -12
+     478 [1]   OPER.ADD
+     479 [1]   LOAD
+     480 [1]   REGN.FP
+     481 [5]   PUSH -16
+     486 [1]   OPER.ADD
+     487 [1]   LOAD
+     488 [1]   OPER.LEQ
+     489 [5]   NAME :while_body:8
+     494 [5]   NAME :end:8
+     499 [1]   CJMP
+     500 [0] LABEL :while_body:8
+     500 [5]   NAME :8
+     505 [5]   PUSH 0
+     510 [5]   NAME putstr
+     515 [1]   CALL
+     516 [5]   PUSH 4
+     521 [1]   POPN
+     522 [1]   REGN.FP
+     523 [5]   PUSH -12
+     528 [1]   OPER.ADD
+     529 [1]   LOAD
+     530 [5]   PUSH 0
+     535 [5]   NAME putint
+     540 [1]   CALL
+     541 [5]   PUSH 4
+     546 [1]   POPN
+     547 [5]   NAME :9
+     552 [5]   PUSH 0
+     557 [5]   NAME putstr
+     562 [1]   CALL
+     563 [5]   PUSH 4
+     568 [1]   POPN
+     569 [1]   REGN.FP
+     570 [5]   PUSH -12
+     575 [1]   OPER.ADD
+     576 [1]   LOAD
+     577 [5]   PUSH 0
+     582 [5]   NAME fibrec:[1.1:17.50]
+     587 [1]   CALL
+     588 [5]   PUSH 0
+     593 [5]   NAME putint
+     598 [1]   CALL
+     599 [5]   PUSH 4
+     604 [1]   POPN
+     605 [5]   NAME :10
+     610 [5]   PUSH 0
+     615 [5]   NAME putstr
+     620 [1]   CALL
+     621 [5]   PUSH 4
+     626 [1]   POPN
+     627 [1]   REGN.FP
+     628 [5]   PUSH -12
+     633 [1]   OPER.ADD
+     634 [1]   LOAD
+     635 [5]   PUSH 1
+     640 [1]   OPER.ADD
+     641 [1]   REGN.FP
+     642 [5]   PUSH -12
+     647 [1]   OPER.ADD
+     648 [1]   SAVE
+     649 [5]   NAME :while_cond:8
+     654 [1]   UJMP
+     655 [0] LABEL :end:8
+     655 [5]   PUSH 0
+     660 [5]   PUSH 0
+     665 [1]   RETN
+
+[1mDATA SEGMENT:[0m
+     666 [0] LABEL :0
+     666 [4]   DATA 1
+     670 [4]   DATA 1
+     674 [4]   DATA 1
+     678 [4]   DATA 0
+     682 [0] LABEL :1
+     682 [4]   DATA 1
+     686 [4]   DATA 1
+     690 [4]   DATA 1
+     694 [4]   DATA 0
+     698 [0] LABEL :2
+     698 [4]   DATA 1
+     702 [4]   DATA 1
+     706 [4]   DATA 1
+     710 [4]   DATA 0
+     714 [0] LABEL :5
+     714 [4]   DATA 1
+     718 [4]   DATA 1
+     722 [4]   DATA 1
+     726 [4]   DATA 0
+     730 [0] LABEL :6
+     730 [4]   DATA 1
+     734 [4]   DATA 1
+     738 [4]   DATA 1
+     742 [4]   DATA 0
+     746 [0] LABEL :8
+     746 [4]   DATA 70
+     750 [4]   DATA 73
+     754 [4]   DATA 66
+     758 [4]   DATA 79
+     762 [4]   DATA 78
+     766 [4]   DATA 65
+     770 [4]   DATA 67
+     774 [4]   DATA 67
+     778 [4]   DATA 73
+     782 [4]   DATA 40
+     786 [4]   DATA 0
+     790 [0] LABEL :9
+     790 [4]   DATA 41
+     794 [4]   DATA 61
+     798 [4]   DATA 0
+     802 [0] LABEL :10
+     802 [4]   DATA 10
+     806 [4]   DATA 0
+
+:-) Done.
