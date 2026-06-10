@@ -277,6 +277,12 @@ class SynAn implements AutoCloseable {
         attrLoc.put(letStmt, new Report.Location(letToken, endToken));
         return letStmt;
       }
+      case RETURN -> {
+        Token returnToken = lexAn.takeToken();
+        AST.ReturnStmt returnStmt = new AST.ReturnStmt();
+        attrLoc.put(returnStmt, new Report.Location(returnToken, returnToken));
+        return returnStmt;
+      }
       default -> {
         if (!isExpressionStart(lexAn.peekToken().symbol()))
           throw new Report.Error(lexAn.peekToken(),

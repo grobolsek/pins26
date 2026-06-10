@@ -1,17 +1,33 @@
 fun function(a) = 
   let
-    var r = 0
-  in
-    3 * a;
-    r = -3 * 2 * a +(-2) * 5 * 'a';
-    1+-1;
-    r;
+    var r = 1
+    var _a = 5
+    fun fun2() = 
+      let
+        var c = 0
+      in
+        _a * c;
+        c;
+      end;
+    in
+    _a;
+    fun2();
+    putstr("function \00");putint(r);putstr("\n");
   end;
 
 fun main() =
   let
-    var a = 2
+    var a = 1
   in
-    function(a);
-
+    if a == a then return; end;
+    a * function(a);
   end;
+
+
+fun exit(exitcode)
+fun getint()
+fun putint(intvalue)
+fun getstr(straddr)
+fun putstr(straddr)
+fun new(size)
+fun def(addr)

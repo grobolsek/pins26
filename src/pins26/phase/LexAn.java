@@ -198,6 +198,7 @@ public class LexAn implements AutoCloseable {
 				case "let" -> Token.Symbol.LET;
 				case "in" -> Token.Symbol.IN;
 				case "end" -> Token.Symbol.END;
+        case "return" -> Token.Symbol.RETURN;
 				default -> Token.Symbol.IDENTIFIER;
 			};
 			buffToken = new Token(new Report.Location(location, new Report.Location(buffCharLine, buffCharColumn - 1)), symbol, name);

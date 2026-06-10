@@ -119,6 +119,8 @@ public class SemAn {
     /** Abstraktno sintaksno drevo z dodanimi atributi semanticne analize. */
     private final AttrAST attrAST;
 
+    private int funDepth = 0;
+
     /**
      * Ustvari nov razresevalnik imen.
      * 
@@ -152,7 +154,7 @@ public class SemAn {
        * @param depth Staticna globina definicije.
        * @param def   Definicija.
        */
-      private record ScopedDef(int depth, AST.Def def) {
+      private record ScopedDef(int depth, int funDepth, AST.Def def) {
       }
 
       /**
@@ -208,14 +210,14 @@ public class SemAn {
         final LinkedList<ScopedDef> defsOfOldName = namesToDefs.get(def.name);
         if (defsOfOldName == null) {
           final LinkedList<ScopedDef> defsOfNewName = new LinkedList<ScopedDef>();
-          defsOfNewName.addFirst(new ScopedDef(depth, def));
+          defsOfNewName.addFirst(new ScopedDef(depth, funDepth, def));
           namesToDefs.put(def.name, defsOfNewName);
           namesToDefsByDepth.getFirst().add(def.name);
           return true;
         } else {
           if (defsOfOldName.getFirst().depth == depth)
             return false;
-          defsOfOldName.addFirst(new ScopedDef(depth, def));
+          defsOfOldName.addFirst(new ScopedDef(depth, funDepth, def));
           namesToDefsByDepth.getFirst().add(def.name);
           return true;
         }
@@ -233,6 +235,10 @@ public class SemAn {
         return (defsOfName == null) ? null : defsOfName.getFirst().def();
       }
 
+      public Integer fndFunDepth(final String name) {
+        final LinkedList<ScopedDef> defsOfName = namesToDefs.get(name);
+        return (defsOfName == null) ? null : defsOfName.getFirst().funDepth();
+      }
     }
 
     /**
@@ -300,9 +306,11 @@ public class SemAn {
           }
           case Rest: {
             symbolTable.newScope();
+            funDepth++;
             funDef.pars.accept(this, null);
             funDef.stmts.accept(this, null);
             symbolTable.oldScope();
+            funDepth--;
             break;
           }
           default:
@@ -353,6 +361,14 @@ public class SemAn {
         if (def == null)
           throw new Report.Error(attrAST.attrLoc.get(varExpr), "Undefined name '" + varExpr.name + "'.");
         attrAST.attrDef.put(varExpr, def);
+        if (varExpr.name.startsWith("_")) {
+          Integer defFunDepth = symbolTable.fndFunDepth(varExpr.name);
+          if (defFunDepth != funDepth) {
+            throw new Report.Error(attrAST.attrLoc.get(varExpr),
+                "Variable '" + varExpr.name + "' is private to its declaring function.");
+          }
+        }
+
         return null;
       }
 
