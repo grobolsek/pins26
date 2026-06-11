@@ -5,6 +5,7 @@ fun function(a) =
     3 * a;
     r = -3 * 2 * a +(-2) * 5 * 'a';
     1+-1;
+    putstr("function");
     r;
   end;
 
@@ -12,6 +13,15 @@ fun main() =
   let
     var a = 2
   in
-    function(a);
+    0 || function(a);
 
   end;
+
+
+fun exit(exitcode)
+fun getint()
+fun putint(intvalue)
+fun getstr(straddr)
+fun putstr(straddr)
+fun new(size)
+fun def(addr)

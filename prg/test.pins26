@@ -1,1 +1,14 @@
-fun sestej(a,b) = a+b;
+var i = 0
+
+fun main() = 
+  putint(__LINE__); putstr("\n");
+  i = __LINE__;
+  putint(i); putstr("\n");
+
+fun exit(exitcode)
+fun getint()
+fun putint(intvalue)
+fun getstr(straddr)
+fun putstr(straddr)
+fun new(size)
+fun def(addr)

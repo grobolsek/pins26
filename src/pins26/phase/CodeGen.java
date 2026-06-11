@@ -367,6 +367,40 @@ public class CodeGen {
       @Override
       public List<PDM.CodeInstr> visit(AST.BinExpr binExpr, Mem.Frame arg) {
         Vector<PDM.CodeInstr> instructions = new Vector<>();
+
+        if (binExpr.oper == AST.BinExpr.Oper.OR) {
+          Report.Locatable loc = attrAST.attrLoc.get(binExpr);
+          final String ifStatementLabel = ":if:" + ++labelCounter;
+          final String elseStatementLabel = ":else:" + labelCounter;
+          final String endStatementLabel = ":end:" + labelCounter;
+
+          // condition
+          instructions.addAll(binExpr.fstExpr.accept(this, arg));
+          instructions.add(new PDM.PUSH(0, loc));
+          instructions.add(new PDM.OPER(getMachineOper(AST.BinExpr.Oper.EQU), loc));
+
+          instructions.add(new PDM.NAME(ifStatementLabel, loc));
+          instructions.add(new PDM.NAME(elseStatementLabel, loc));
+          instructions.add(new PDM.CJMP(loc));
+
+          // if left == 0 than compute only right side
+          instructions.add(new PDM.LABEL(ifStatementLabel, loc));
+          instructions.addAll(binExpr.sndExpr.accept(this, arg));
+
+          // else true (since left was not 0)
+          instructions.add(new PDM.NAME(endStatementLabel, loc));
+          instructions.add(new PDM.UJMP(loc));
+
+          // else statements
+          instructions.add(new PDM.LABEL(elseStatementLabel, loc));
+          instructions.add(new PDM.PUSH(1, loc));
+
+          // End
+          instructions.add(new PDM.LABEL(endStatementLabel, loc));
+          return instructions;
+
+        }
+
         instructions.addAll(binExpr.fstExpr.accept(this, arg));
         instructions.addAll(binExpr.sndExpr.accept(this, arg));
         instructions.add(new PDM.OPER(getMachineOper(binExpr.oper), attrAST.attrLoc.get(binExpr)));
@@ -600,22 +634,22 @@ public class CodeGen {
   }
 
   public static PDM.OPER.Oper getMachineOper(AST.BinExpr.Oper oper) {
-		return switch (oper) {
-            case OR -> PDM.OPER.Oper.OR;
-            case AND -> PDM.OPER.Oper.AND;
-            case EQU -> PDM.OPER.Oper.EQU;
-            case NEQ -> PDM.OPER.Oper.NEQ;
-            case GTH -> PDM.OPER.Oper.GTH;
-            case LTH -> PDM.OPER.Oper.LTH;
-            case GEQ -> PDM.OPER.Oper.GEQ;
-            case LEQ -> PDM.OPER.Oper.LEQ;
-            case ADD -> PDM.OPER.Oper.ADD;
-            case SUB -> PDM.OPER.Oper.SUB;
-            case MUL -> PDM.OPER.Oper.MUL;
-            case DIV -> PDM.OPER.Oper.DIV;
-            case MOD -> PDM.OPER.Oper.MOD;
-        };
-	}
+    return switch (oper) {
+      case OR -> PDM.OPER.Oper.OR;
+      case AND -> PDM.OPER.Oper.AND;
+      case EQU -> PDM.OPER.Oper.EQU;
+      case NEQ -> PDM.OPER.Oper.NEQ;
+      case GTH -> PDM.OPER.Oper.GTH;
+      case LTH -> PDM.OPER.Oper.LTH;
+      case GEQ -> PDM.OPER.Oper.GEQ;
+      case LEQ -> PDM.OPER.Oper.LEQ;
+      case ADD -> PDM.OPER.Oper.ADD;
+      case SUB -> PDM.OPER.Oper.SUB;
+      case MUL -> PDM.OPER.Oper.MUL;
+      case DIV -> PDM.OPER.Oper.DIV;
+      case MOD -> PDM.OPER.Oper.MOD;
+    };
+  }
 
   // --- ZAGON ---
 

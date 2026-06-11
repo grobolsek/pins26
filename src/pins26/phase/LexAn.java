@@ -2,6 +2,7 @@ package pins26.phase;
 
 import java.io.*;
 import java.util.*;
+
 import pins26.common.*;
 
 /**
@@ -186,8 +187,8 @@ public class LexAn implements AutoCloseable {
 			}
       
       // key-words
-			final String name = stringBuilder.toString();
-			final Token.Symbol symbol = switch (name) {
+			String name = stringBuilder.toString();
+			Token.Symbol symbol = switch (name) {
 				case "fun" -> Token.Symbol.FUN;
 				case "var" -> Token.Symbol.VAR;
 				case "if" -> Token.Symbol.IF;
@@ -200,7 +201,13 @@ public class LexAn implements AutoCloseable {
 				case "end" -> Token.Symbol.END;
 				default -> Token.Symbol.IDENTIFIER;
 			};
-			buffToken = new Token(new Report.Location(location, new Report.Location(buffCharLine, buffCharColumn - 1)), symbol, name);
+      
+      if (name.equals("__LINE__")) {
+        symbol = Token.Symbol.INTCONST;
+        name = Integer.toString(location.begLine());
+      }
+
+      buffToken = new Token(new Report.Location(location, new Report.Location(buffCharLine, buffCharColumn - 1)), symbol, name);
 			return;
 		}
     
