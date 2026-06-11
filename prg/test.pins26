@@ -4,6 +4,7 @@ fun main() =
   putint(__LINE__); putstr("\n");
   i = __LINE__;
   putint(i); putstr("\n");
+var y = 4
 
 fun exit(exitcode)
 fun getint()

@@ -1,12 +1,16 @@
 fun function(a) = 
   let
-    var r = 0
+    var r = 10
   in
+<<<<<<< HEAD
     3 * a;
     r = -3 * 2 * a +(-2) * 5 * 'a';
     1+-1;
     putstr("function");
     r;
+=======
+    -3 * 2 + r;
+>>>>>>> main
   end;
 
 fun main() =
