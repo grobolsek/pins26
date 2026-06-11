@@ -1,10 +1,9 @@
 var i = 0
 
 fun main() = 
-  putint(__LINE__); putstr("\n");
-  i = __LINE__;
+  i = 5 - 3 - 1;
   putint(i); putstr("\n");
-var y = 4
+
 
 fun exit(exitcode)
 fun getint()

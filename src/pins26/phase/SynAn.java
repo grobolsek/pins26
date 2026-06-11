@@ -374,9 +374,9 @@ class SynAn implements AutoCloseable {
 
   private AST.Expr parseAddExpr() {
     AST.Expr left = parseMulExpr();
-    while (ADDITIVE_OPERATORS.contains(lexAn.peekToken().symbol())) {
+    if (ADDITIVE_OPERATORS.contains(lexAn.peekToken().symbol())) {
       Token opToken = lexAn.takeToken();
-      AST.Expr right = parseMulExpr();
+      AST.Expr right = parseAddExpr();
       AST.BinExpr binExpr = new AST.BinExpr(getBinaryOperator(opToken.symbol()), left, right);
       attrLoc.put(binExpr, new Report.Location(attrLoc.get(left), attrLoc.get(right)));
       left = binExpr;
