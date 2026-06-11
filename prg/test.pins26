@@ -1,1 +1,40 @@
-fun sestej(a,b) = a+b;
+fun sestej() =
+  let
+    var a = 5 times "a"
+    var ch = "X\00"    
+    var i = 0
+  in
+    while i < 5 do
+      ch^ = (a + 4*i)^; 
+      putstr(ch);
+      putstr("\n");
+      i = i + 1;
+    end;
+    0;
+  end;
+
+
+# comment
+
+#{
+
+  prvi komentar
+
+  #{
+    notranji komentar
+  }#
+  
+  zunanji komentar
+
+}#
+
+fun main() =
+  sestej();
+
+fun exit(exitcode)
+fun getint()
+fun putint(intvalue)
+fun getstr(straddr)
+fun putstr(straddr)
+fun new(size)
+fun del(addr)

@@ -175,7 +175,7 @@ class SynAn implements AutoCloseable {
         final Token token = lexAn.takeToken();
         final AST.AtomExpr firstNum = new AST.AtomExpr(AST.AtomExpr.Type.INTCONST, token.lexeme());
         attrLoc.put(firstNum, token);
-        if (lexAn.peekToken().symbol() == Token.Symbol.MUL) {
+        if (lexAn.peekToken().symbol() == Token.Symbol.TIMES) {
           lexAn.takeToken();
           if (!CONST_SYMBOLS.contains(lexAn.peekToken().symbol())) {
             throw new Report.Error(lexAn.peekToken(),
