@@ -1,4 +1,4 @@
-fun function(a) = 
+FuN function(a) = 
   let
     var r = 10
   in

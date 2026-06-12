@@ -99,6 +99,7 @@ public class LexAn implements AutoCloseable {
       switch (buffChar) {
         case -2: // Noben znak "se ni bil prebran.
           buffChar = srcFile.read();
+          buffChar = Character.toLowerCase(buffChar);
           buffCharLine = buffChar == -1 ? 0 : 1;
           buffCharColumn = buffChar == -1 ? 0 : 1;
           return;
@@ -106,17 +107,20 @@ public class LexAn implements AutoCloseable {
           return;
         case '\n': // Prejsnji znak je koncal vrstico, zacne se nova vrstica.
           buffChar = srcFile.read();
+          buffChar = Character.toLowerCase(buffChar);
           buffCharLine = buffChar == -1 ? buffCharLine : buffCharLine + 1;
           buffCharColumn = buffChar == -1 ? buffCharColumn : 1;
           return;
         case '\t': // Prejsnji znak je tabulator, ta znak je morda potisnjen v desno.
           buffChar = srcFile.read();
+          buffChar = Character.toLowerCase(buffChar);
           while (buffCharColumn % 8 != 0)
             buffCharColumn += 1;
           buffCharColumn += 1;
           return;
         default: // Prejsnji znak je brez posebnosti.
           buffChar = srcFile.read();
+          buffChar = Character.toLowerCase(buffChar);
           buffCharColumn += 1;
           return;
       }
