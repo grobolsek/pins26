@@ -3,6 +3,7 @@ package pins26.phase;
 import java.util.*;
 
 import pins26.common.*;
+import pins26.common.Token.Symbol;
 
 class SynAn implements AutoCloseable {
 
@@ -53,12 +54,7 @@ class SynAn implements AutoCloseable {
   private Report.Locatable lastLoc = new Report.Location(0, 0);
 
   public void parse() {
-    if (DEFINITION_START_SYMBOLS.contains(lexAn.peekToken().symbol())) {
-      parseProgram();
-    }
-    if (lexAn.peekToken().symbol() != Token.Symbol.EOF)
-      Report.warning(lexAn.peekToken(),
-          "Unexpected text '" + lexAn.peekToken().lexeme() + "...' at the end of the program.");
+    parse(new HashMap<>());
   }
 
   /**
@@ -171,25 +167,41 @@ class SynAn implements AutoCloseable {
         attrLoc.put(init, new Report.Location(attrLoc.get(value), token));
         return init;
       }
-      case INTCONST -> {
-        final Token token = lexAn.takeToken();
-        final AST.AtomExpr firstNum = new AST.AtomExpr(AST.AtomExpr.Type.INTCONST, token.lexeme());
-        attrLoc.put(firstNum, token);
-        if (lexAn.peekToken().symbol() == Token.Symbol.MUL) {
-          lexAn.takeToken();
-          if (!CONST_SYMBOLS.contains(lexAn.peekToken().symbol())) {
-            throw new Report.Error(lexAn.peekToken(),
-                "Syntax error while parsing initializer '" + lexAn.peekToken().lexeme() + "'. Not a const!");
-          }
-          final AST.AtomExpr value = new AST.AtomExpr(getAtomExprType(lexAn.peekToken().symbol()),
-              lexAn.peekToken().lexeme());
-          attrLoc.put(value, lexAn.peekToken());
+      case INTCONST, SUB, LSPAREN -> {
+        Token signToken = null;
+        String prefix = "";
+        if (lexAn.peekToken().symbol() == Token.Symbol.SUB) {
+          signToken = lexAn.takeToken();
+          prefix = "-";
+        }
+
+        Token token = lexAn.takeToken();
+        if (token.symbol() == Symbol.LSPAREN) {
+          token = lexAn.takeToken();
+          AST.AtomExpr firstNum = new AST.AtomExpr(AST.AtomExpr.Type.INTCONST, prefix + token.lexeme());
+          attrLoc.put(firstNum, signToken == null
+            ? token
+            : new Report.Location(signToken, token));
+          lexAn.takeToken(); // consume :
+          final Token valueToken = lexAn.peekToken();
+          final AST.AtomExpr value = new AST.AtomExpr(
+              getAtomExprType(valueToken.symbol()), valueToken.lexeme());
+          attrLoc.put(value, valueToken);
           final AST.Init init = new AST.Init(firstNum, value);
-          attrLoc.put(init, new Report.Location(attrLoc.get(firstNum), lexAn.takeToken().location().endLocation()));
+          attrLoc.put(init, new Report.Location(
+              attrLoc.get(firstNum),
+              lexAn.takeToken().location().endLocation()));
+          lexAn.takeToken(); // ]
           return init;
         }
-        final AST.Init init = new AST.Init(new AST.AtomExpr(AST.AtomExpr.Type.INTCONST, "1"), firstNum);
-        attrLoc.put(init, token);
+        final AST.AtomExpr firstNum = new AST.AtomExpr(AST.AtomExpr.Type.INTCONST, prefix + token.lexeme());
+        attrLoc.put(firstNum, signToken == null
+            ? token
+            : new Report.Location(signToken, token));
+
+        final AST.Init init = new AST.Init(
+            new AST.AtomExpr(AST.AtomExpr.Type.INTCONST, "1"), firstNum);
+        attrLoc.put(init, attrLoc.get(firstNum));
         return init;
       }
       default -> throw new Report.Error(lexAn.peekToken(),
@@ -276,12 +288,6 @@ class SynAn implements AutoCloseable {
         AST.LetStmt letStmt = new AST.LetStmt(defs, body);
         attrLoc.put(letStmt, new Report.Location(letToken, endToken));
         return letStmt;
-      }
-      case RETURN -> {
-        Token returnToken = lexAn.takeToken();
-        AST.ReturnStmt returnStmt = new AST.ReturnStmt();
-        attrLoc.put(returnStmt, new Report.Location(returnToken, returnToken));
-        return returnStmt;
       }
       default -> {
         if (!isExpressionStart(lexAn.peekToken().symbol()))

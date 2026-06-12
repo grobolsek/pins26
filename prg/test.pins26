@@ -1,1 +1,27 @@
-fun sestej(a,b) = a+b;
+var y = 4
+
+fun main() = 
+    let 
+        var z = [3:4]
+        var a = 5
+        var p = 0
+        var i = 0
+    in
+      a;
+      p = z;
+      while i < 3 do
+        putint(^p);
+        i = i + 1;
+        p^ = p + i*4;
+        end;
+      0;
+    end;
+
+
+fun exit(exitcode)
+fun getint()
+fun putint(intvalue)
+fun getstr(straddr)
+fun putstr(straddr)
+fun new(size)
+fun def(addr)
